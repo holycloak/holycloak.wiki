@@ -29,3 +29,6 @@
 ## 2.1. 完全同态加密的定义
 &emsp;&emsp;传统的加密体制由三元组 **_{E,D,KGen}_** 构成。这里使用 **_P_** 代表明文，**_C_** 代表密文，**_K_** 代表密钥，**_E_** 代表加密操作 **_C=E(P,K)_**，**_D_** 代表解密操作 **_P=D(C,K)_**，**_KGen_** 代表密钥生成操作 **_KGen(rand)=K_**。
 
+&emsp;&emsp;完全同态加密体制由四元组 **_{E,D,KGen,Eval}_** 构成，与普通的加密体制相比，新增了一项 **_Eval_** 操作，即密文运算操作，且满足：
+
+&emsp;&emsp;1）针对一组明文<img src="https://latex.codecogs.com/gif.latex?P_{i}" title="P_{i}" />，进行加密操作得到密文组![](https://github.com/holycloak/whitepaper/blob/master/images/formula001.png)
