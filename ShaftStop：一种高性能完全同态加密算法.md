@@ -58,14 +58,47 @@
 
 &emsp;&emsp;最高次为3的情况下，密文表达式为：
 
-&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?P=\sum_{i=1}^{n}\sum_{j=i&plus;1}^{n}\sum_{k=0}^{2}a_{ij}\cdot&space;f(x_{ij})\cdot&space;{y_{i}}^{2-k}\cdot&space;{y_{j}}^{k}" title="P=\sum_{i=1}^{n}\sum_{j=i+1}^{n}\sum_{k=0}^{2}a_{ij}\cdot f(x_{ij})\cdot {y_{i}}^{2-k}\cdot {y_{j}}^{k}" />
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?P=\sum_{i=1}^{n}\sum_{j=i&plus;1}^{n}\sum_{k=0}^{2}a_{ij}\cdot&space;f(x_{ij})\cdot&space;{y_{i}}^{2-k}\cdot&space;{y_{j}}^{k}" />
 
 &emsp;&emsp;最高次为4的情况下，密文表达式为：
 
-&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?P=\sum_{i_{1}=1}^{n}\sum_{i_{2}=i_{1}+1}^{n}\sum_{i_{3}=i_{2}+1}^{n}\sum_{k_{1}=0}^{3}\sum_{k_{2}=0}^{3-k_{1}}a_{i_{1}i_{2}i_{3}}\cdot f(x_{i_{1}i_{2}i_{3}})\cdot {y_{i_{1}}}^{3-k_{1}-k_{2}}\cdot {y_{i_{2}}}^{k_{1}}\cdot {y_{i_{1}}}^{k_{2}}" title="P=\sum_{i_{1}=1}^{n}\sum_{i_{2}=i_{1}+1}^{n}\sum_{i_{3}=i_{2}+1}^{n}\sum_{k_{1}=0}^{3}\sum_{k_{2}=0}^{3-k_{1}}a_{i_{1}i_{2}i_{3}}\cdot f(x_{i_{1}i_{2}i_{3}})\cdot {y_{i_{1}}}^{3-k_{1}-k_{2}}\cdot {y_{i_{2}}}^{k_{1}}\cdot {y_{i_{1}}}^{k_{2}}" />
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?P=\sum_{i_{1}=1}^{n}\sum_{i_{2}=i_{1}&plus;1}^{n}\sum_{i_{3}=i_{2}&plus;1}^{n}\sum_{k_{1}=0}^{3}\sum_{k_{2}=0}^{3-k_{1}}a_{i_{1}i_{2}i_{3}}\cdot&space;f(x_{i_{1}i_{2}i_{3}})\cdot&space;{y_{i_{1}}}^{3-k_{1}-k_{2}}\cdot&space;{y_{i_{2}}}^{k_{1}}\cdot&space;{y_{i_{1}}}^{k_{2}}" />
 
 &emsp;&emsp;综上，最高次为m时的密文表达式为：
 
-&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?P=\sum_{i_{1}}^{n}\sum_{i_{2}}^{n}...\sum_{i_{j}}^{n}(\sum_{k_{1}=0}^{m-1}\sum_{k_{2}=0}^{m-1-k_{1}}...\sum_{k_{j-1}=0}^{m-1-\sum_{p=1}^{j-2}k_{p}}a_{i_{1}i_{2}...i_{j}}\cdot&space;f(x_{i_{1}i{2}...i_{j}})\cdot&space;{y_{i_{1}}}^{m-1-\sum_{p=1}^{j-1}k_{p}}\cdot&space;\prod_{q=2}^{n}{y_{i_{q}}}^{k_{q-1}}),j\in&space;\left&space;[&space;1,n&space;\right&space;]" title="P=\sum_{i_{1}}^{n}\sum_{i_{2}}^{n}...\sum_{i_{j}}^{n}(\sum_{k_{1}=0}^{m-1}\sum_{k_{2}=0}^{m-1-k_{1}}...\sum_{k_{j-1}=0}^{m-1-\sum_{p=1}^{j-2}k_{p}}a_{i_{1}i_{2}...i_{j}}\cdot f(x_{i_{1}i{2}...i_{j}})\cdot {y_{i_{1}}}^{m-1-\sum_{p=1}^{j-1}k_{p}}\cdot \prod_{q=2}^{n}{y_{i_{q}}}^{k_{q-1}}),j\in \left [ 1,n \right ]" />
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?P=\sum_{i_{1}}^{n}\sum_{i_{2}}^{n}...\sum_{i_{j}}^{n}(\sum_{k_{1}=0}^{m-1}\sum_{k_{2}=0}^{m-1-k_{1}}...\sum_{k_{j-1}=0}^{m-1-\sum_{p=1}^{j-2}k_{p}}a_{i_{1}i_{2}...i_{j}}\cdot&space;f(x_{i_{1}i{2}...i_{j}})\cdot&space;{y_{i_{1}}}^{m-1-\sum_{p=1}^{j-1}k_{p}}\cdot&space;\prod_{q=2}^{n}{y_{i_{q}}}^{k_{q-1}}),j\in&space;\left&space;[&space;1,n&space;\right&space;]" />
 
 &emsp;&emsp;ShaftStop体制通过引入未知表达式的函数密钥 **_f_** ，实现了较强安全性，因此为了尽量提高密文运算性能，在实际使用时可以采用较低的参数配置，即最高次 **_m=2_** ，多项式自变量 **_y_** 的数量 **_n=2_**，此时整体难度相当于拥有较大规模自变量数的MQ问题。
+
+## 2.3. 运算字典
+&emsp;&emsp;ShaftStop的运算字典定义如下：
+
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?G={g_{1},g_{2},h_{1},h_{2}}" title="G={g_{1},g_{2},h_{1},h_{2}}" />
+
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?\left\{\begin{matrix}&space;g_{1}(x_{1},x_{2},c)=\frac{f(x_{1})&plus;c\cdot&space;f(x_{2})}{f[h_{1}(x_{1},x_{2})]}\\&space;g_{2}(x_{1},x_{2})=\frac{f(x_{1})\cdot&space;f(x_{2})}{f[h_{2}(x_{1},x_{2})]}\\&space;h_{1}(x_{1},x_{2}),h_{2}(x_{1},x_{2}):R^{2}\rightarrow&space;R\\&space;h_{1}(x_{1},x_{2})\neq&space;h_{2}(x_{1},x_{2})\neq&space;x_{1}\neq&space;x_{2}&space;\end{matrix}\right." />
+
+&emsp;&emsp;其中， <img src="https://latex.codecogs.com/gif.latex?g_{1},g_{2}" title="g_{1},g_{2}" /> 是两个多维键值映射，其解析表达式未知，采用离散化的方法使用取值点集合代替解析式，将自变量作为 **_key_**，函数运算结果作为 **_value_**，构成多维键值映射结构。这种数据结构在一些高级语言中被称为字典，运算字典因此得名。为了使离散化策略可以有效地覆盖整个自变量定义域，可以在构造 **_f(x)_** 时控制其定义域的大小，或者让 **_f(x)_** 具有周期性。
+
+&emsp;&emsp; <img src="https://latex.codecogs.com/gif.latex?h_{1}(x_{1},x_{2}),h_{2}(x_{1},x_{2})" title="h_{1}(x_{1},x_{2}),h_{2}(x_{1},x_{2})" /> 为自变量映射函数，其解析表达式已知，且值域覆盖了 **_f(x)_** 的整个定义域，因此该映射具有定义域遍历性，或者说 <img src="https://latex.codecogs.com/gif.latex?h_{1}(x_{1},x_{2}),h_{2}(x_{1},x_{2})" title="h_{1}(x_{1},x_{2}),h_{2}(x_{1},x_{2})" /> 是将二维实数空间的点映射到一维实数空间上特定区间的满射。
+
+&emsp;&emsp;运算字典的作用十分类似自然对数表，通过预先计算指定连续函数的离散取值，在具体使用时，配合插值算法可以简单快速的得到任意自变量的对应函数值。对于无法提供解析表达式的函数，采用查表法配合插值公式是十分有效的方法。
+
+&emsp;&emsp;ShaftStop引入运算字典，解决函数密钥 **_f_** 的运算问题，无需掌握 **_f_** 的解析式，就可以对函数 **_f_** 进行运算，即计算：
+
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?\left\{\begin{matrix}&space;f(x)&plus;f(x)=b_{1}\cdot&space;f(z_{1}))\\&space;f(x)\cdot&space;f(y)=b_{2}\cdot&space;f(z_{2})&space;\end{matrix}\right." title="\left\{\begin{matrix} f(x)+f(x)=b_{1}\cdot f(z_{1}))\\ f(x)\cdot f(y)=b_{2}\cdot f(z_{2}) \end{matrix}\right." />
+
+&emsp;&emsp;通过运算字典 **_G_** 可以从 **_x_** 和 **_y_** 直接得到：
+
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?\left\{\begin{matrix}&space;b_{1}=g_{1}(x,y,1)\\&space;z_{1}=h_{1}(x,y)\\&space;b_{2}=g_{2}(x,y)\\&space;z_{2}=h_{2}(x,y)&space;\end{matrix}\right." title="\left\{\begin{matrix} b_{1}=g_{1}(x,y,1)\\ z_{1}=h_{1}(x,y)\\ b_{2}=g_{2}(x,y)\\ z_{2}=h_{2}(x,y) \end{matrix}\right." />
+
+&emsp;&emsp;这里要求 <img src="https://latex.codecogs.com/gif.latex?g_{1},g_{2}" title="g_{1},g_{2}" /> 连续且在定义域内处处可微，其定义域内任意位置的偏导数：
+
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?\frac{\partial&space;g_{1}}{\partial&space;x_{i}}|_{x_{1},x_{2}}<d_{1},i\in&space;\left&space;\{&space;1,2&space;\right&space;\}" title="\frac{\partial g_{1}}{\partial x_{i}}|_{x_{1},x_{2}}<d_{1},i\in \left \{ 1,2 \right \}" />
+
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?max(\frac{\partial&space;g_{2}}{\partial&space;x_{i}}|_{x_{1},x_{2},c},\frac{\partial&space;g_{2}}{\partial&space;c}|_{x_{1},x_{2},c})<d_{2},i\in&space;\left&space;\{&space;1,2&space;\right&space;\}" title="max(\frac{\partial g_{2}}{\partial x_{i}}|_{x_{1},x_{2},c},\frac{\partial g_{2}}{\partial c}|_{x_{1},x_{2},c})<d_{2},i\in \left \{ 1,2 \right \}" />
+
+&emsp;&emsp;其中 <img src="https://latex.codecogs.com/gif.latex?d_{1},d_{2}" title="d_{1},d_{2}" /> 为取值较小的实数。这时 <img src="https://latex.codecogs.com/gif.latex?g_{1},g_{2}" title="g_{1},g_{2}" /> 具有很好的拟合特性，使用插值算法可以很高精度的获得任意自变量取值下的 <img src="https://latex.codecogs.com/gif.latex?g_{1},g_{2}" title="g_{1},g_{2}" /> 的函数值。
+
+&emsp;&emsp;同时，运算字典 **_G_** 也可以看作是运算操作密钥，只有掌握 **_G_** 才可以进行密文运算。通过引入运算操作密钥，让密文运算必需在取得授权的前提下才能进行，提升了系统的安全性。
+
+
