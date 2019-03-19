@@ -31,4 +31,21 @@
 
 &emsp;&emsp;完全同态加密体制由四元组 **_{E,D,KGen,Eval}_** 构成，与普通的加密体制相比，新增了一项 **_Eval_** 操作，即密文运算操作，且满足：
 
-&emsp;&emsp;1）针对一组明文<img src="https://latex.codecogs.com/gif.latex?P_{i}" title="P_{i}" />，进行加密操作得到密文组![](https://github.com/holycloak/whitepaper/blob/master/images/formula001.png)
+&emsp;&emsp;1）针对一组明文 <img src="https://latex.codecogs.com/gif.latex?P_{i}" title="P_{i}" /> ，进行加密操作得到密文组 <img src="https://latex.codecogs.com/gif.latex?C_{i}=E(P_{i},K),i\in&space;[1,n]" title="C_{i}=E(P_{i},K),i\in [1,n]" /> ;
+
+&emsp;&emsp;2）对密文组进行任意函数 **_F_** 的密文运算，得到 <img src="https://latex.codecogs.com/gif.latex?C_{res}=Eval(F,{C_{1},C_{2},...,C_{n}})" title="C_{res}=Eval(F,{C_{1},C_{2},...,C_{n}})" /> ;
+
+&emsp;&emsp;3）解密结果密文，得到结果明文 <img src="https://latex.codecogs.com/gif.latex?P_{res}=D(C_{res},K)" title="P_{res}=D(C_{res},K)" /> ;
+
+&emsp;&emsp;4）此结果等于针对明文组 <img src="https://latex.codecogs.com/gif.latex?P_{i}" title="P_{i}" /> 进行相同的函数运算所得，即 <img src="https://latex.codecogs.com/gif.latex?P_{res}=F(P_{1},P_{2},...,P_{n})" title="P_{res}=F(P_{1},P_{2},...,P_{n})" /> ;
+
+&emsp;&emsp;ShaftStop密码体制在此基础上又引入了一项运算字典生成操作，用以辅助实现密文运算。运算字典类似于文献 [Lai2016] 中提出的运算操作密钥，可以让密文运算操作在受保护的前提下进行。因此，ShaftStop由五元组 **_{E,D,KGen,Eval,Dict}_** 构成。
+
+&emsp;&emsp;其中，运算字典生成操作 **_Dict(K)=G_** 由密钥作为输入，输出为运算字典 **_G_** 。针对密文的任意运算需要在运算字典 **_G_** 的参与下进行，即 <img src="https://latex.codecogs.com/gif.latex?C_{res}=Eval(F,{C_{1},C_{2},...,C_{n}},G)" title="C_{res}=Eval(F,{C_{1},C_{2},...,C_{n}},G)" /> 。
+
+## 2.2. ShaftStop密文构造
+&emsp;&emsp;ShaftStop体制的密文基于带有未知函数的多元高次多项式来进行构造，在最差情况下基本困难问题为二次多元方程组的求解难题（MQ问题），此时密文表达式的最高次为2，表达式为 <img src="https://latex.codecogs.com/gif.latex?P=\sum_{i=1}^{n}a_{i}\cdot&space;f(x_{i})\cdot&space;y_{i}" title="P=\sum_{i=1}^{n}a_{i}\cdot f(x_{i})\cdot y_{i}" /> 。
+
+&emsp;&emsp;其中，密文为 <img src="https://latex.codecogs.com/gif.latex?C=\left&space;\{&space;A,X&space;\right&space;\},&space;A=\left&space;\{&space;a_{i}|i\in&space;I&space;\right&space;\},&space;X=\left&space;\{&space;x_{i}|i\in&space;I&space;\right&space;\},&space;I=\left&space;[&space;1,n&space;\right&space;]" title="C=\left \{ A,X \right \}, A=\left \{ a_{i}|i\in I \right \}, X=\left \{ x_{i}|i\in I \right \}, I=\left [ 1,n \right ]" /> 。
+
+&emsp;&emsp;自变量 <img src="https://latex.codecogs.com/gif.latex?y_{i}" title="y_{i}" /> 保密，
