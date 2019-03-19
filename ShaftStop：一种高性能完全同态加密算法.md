@@ -115,4 +115,128 @@
 &emsp;&emsp;通过混沌函数生成工具可以随机获得符合要求的混沌函数用来作为函数密钥 **_f_** ，然后根据 **_f_** 可以生成运算字典 **_G_** ，再随机生成作为多项式密钥的实数向量 **_Y_** ，即完成了密钥的生成操作。
 
 ## 2.5. 加密解密
+&emsp;&emsp;由于引入具有混沌特性的函数密钥 **_f_** ，整个体系实现了较强的安全性，在 **_m=2, n=2_** 时，即可提供足够的安全保障。因此默认情况下，ShaftStop采用此参数配置来进行加密，密钥为 <img src="https://latex.codecogs.com/gif.latex?K=\left&space;\{&space;f,y_{1},y_{2}&space;\right&space;\}" title="K=\left \{ f,y_{1},y_{2} \right \}" /> ，密文表达式为 <img src="https://latex.codecogs.com/gif.latex?P=a_{1}\cdot&space;f(x_{1})\cdot&space;y_{1}&plus;a_{2}\cdot&space;f(x_{2})\cdot&space;y_{2}" title="P=a_{1}\cdot f(x_{1})\cdot y_{1}+a_{2}\cdot f(x_{2})\cdot y_{2}" /> 。
+
+&emsp;&emsp;加密操作步骤如下：
+
+&emsp;&emsp;1）在 **_f_** 的定义域 <img src="https://latex.codecogs.com/gif.latex?Def\subset&space;R" title="Def\subset R" /> 内随机选择两个实数 <img src="https://latex.codecogs.com/gif.latex?x_{1},x_{2}\in&space;Def" title="x_{1},x_{2}\in Def" /> ，计算 <img src="https://latex.codecogs.com/gif.latex?f(x_{1}),&space;f(x_{2})" title="f(x_{1}), f(x_{2})" />
+
+&emsp;&emsp;2）随机生成实数 <img src="https://latex.codecogs.com/gif.latex?\alpha&space;\in&space;\left&space;(&space;0,1&space;\right&space;)" title="\alpha \in \left ( 0,1 \right )" /> ，计算 <img src="https://latex.codecogs.com/gif.latex?P_{1}=P\cdot&space;\alpha" title="P_{1}=P\cdot \alpha" /> ;
+
+&emsp;&emsp;3）计算 <img src="https://latex.codecogs.com/gif.latex?a_{1}=\frac{P_{1}}{f(x_{1})\cdot&space;y_{1}}" title="a_{1}=\frac{P_{1}}{f(x_{1})\cdot y_{1}}" /> ， <img src="https://latex.codecogs.com/gif.latex?a_{2}=\frac{P-P_{1}}{f(x_{2})\cdot&space;y_{2}}" title="a_{2}=\frac{P-P_{1}}{f(x_{2})\cdot y_{2}}" /> 。
+
+&emsp;&emsp;经过上述三步操作即可得到密文 <img src="https://latex.codecogs.com/gif.latex?C=\left&space;\{&space;a_{1},x_{1},a_{2},x_{2}&space;\right&space;\}" title="C=\left \{ a_{1},x_{1},a_{2},x_{2} \right \}" /> 。
+
+&emsp;&emsp;这里的加密操作具有三个随机变量作为输入，使得密文向量的四个元素中拥有三个独立的随机因子，密文的整体随机特征非常显著。针对相同明文，每次加密操作的结果差别巨大，可有效对抗统计分析型攻击。
+
+&emsp;&emsp;解密操作则简单直接，只需将密文 <img src="https://latex.codecogs.com/gif.latex?C=\left&space;\{&space;a_{1},x_{1},a_{2},x_{2}&space;\right&space;\}" title="C=\left \{ a_{1},x_{1},a_{2},x_{2} \right \}" /> 和密钥 <img src="https://latex.codecogs.com/gif.latex?K=\left&space;\{&space;f,y_{1},y_{2}&space;\right&space;\}" title="K=\left \{ f,y_{1},y_{2} \right \}" /> 代入密文表达式  <img src="https://latex.codecogs.com/gif.latex?P=a_{1}\cdot&space;f(x_{1})\cdot&space;y_{1}&plus;a_{2}\cdot&space;f(x_{2})\cdot&space;y_{2}" title="P=a_{1}\cdot f(x_{1})\cdot y_{1}+a_{2}\cdot f(x_{2})\cdot y_{2}" /> ，即可计算出明文 **_P_** 。
+
+&emsp;&emsp;综上所述，ShaftStop的加密解密操作相对简单高效，在掌握密钥的前提下，可以非常快速的进行，同时也容易通过硬件来实现。
+
+## 2.6. 全同态性推导
+&emsp;&emsp;在 **_m=2, n=2_** 的情况下，可以推导出加法和乘法的同态性。
+
+&emsp;&emsp;1）加法同态
+
+&emsp;&emsp;![](https://github.com/holycloak/whitepaper/blob/master/images/formula000.png)
+
+&emsp;&emsp;其中：
+
+&emsp;&emsp;![](https://github.com/holycloak/whitepaper/blob/master/images/formula001.png)
+
+&emsp;&emsp;通过上述推导可以清楚的看到，针对两个二次密文的加法运算，其结果也是一个二次密文。依托运算字典可以非常快速的直接得到加法运算的结果。
+
+&emsp;&emsp;2）乘法同态
+
+&emsp;&emsp;![](https://github.com/holycloak/whitepaper/blob/master/images/formula002.png)
+
+&emsp;&emsp;其中：
+
+&emsp;&emsp;![](https://github.com/holycloak/whitepaper/blob/master/images/formula003.png)
+
+&emsp;&emsp;乘法同态的运算过程相对复杂，两个二次密文的乘法运算，其结果是一个三次密文。同时，乘法运算中包含加法运算，其运算字典查询次数多于加法运算。
+
+## 2.7. 问题与改进
+&emsp;&emsp;ShaftStop密码体制通过引入函数密钥和运算字典，实现了较强的安全性和较高的密文运算效率，但是同时也带来了新的问题：
+
+&emsp;&emsp;1）函数密钥 **_f_** 的定义决定了ShaftStop密码体制的安全性和整体效率。如何生成简单有效，同时符合混沌判据，又容易运算的函数密钥，是ShaftStop密码体制的基本问题。
+
+&emsp;&emsp;2）这里定义的运算字典 <img src="https://latex.codecogs.com/gif.latex?g_{1}(x_{1},x_{2},c)" title="g_{1}(x_{1},x_{2},c)" /> 是一个三元函数，需要有效遍历三个自变量的定义域方可实现离散化，这会导致庞大的数据量，对实际使用时的存储和传输都会带来很大的麻烦。如何既能保证安全性和运算精度要求，同时又能减少运算字典的数据量是ShaftStop密码体制走向实用的关键问题。
+
+&emsp;&emsp;3）由于运算字典的设计思路是首先离散化函数运算的中间结果，再结合插值算法获得最终结果，这种数值处理方式带来了精度问题。要提高精度，一方面可以通过增加运算字典的采样密度来实现，但是这样会显著增加运算字典的数据量；另一方面，也可通过采用更加平缓的函数密钥 **_f_** 来实现，但是这样又会降低整体安全性。如何有效控制密文运算的精度，同时保证安全性和合理的运算字典数据量是ShaftStop密码体制重点需要解决的问题。
+
+&emsp;&emsp;4）完全同态加密在实际使用时，不是光解决加法和乘法运算就能满足所有应用场景的处理需求，还需要一系列的配套技术，诸如：同态比较运算，密钥交换操作，密文交割操作，同态除法运算，同态取整运算，同态三角函数运算等等。这些都是ShaftStop加密算法要商业化使用所必需克服的问题。
+
+&emsp;&emsp;针对上述问题，我们基本都已经有了很好的解决方案。这里暂时不做展开，之后我们会陆续通过论文或其他形式给出进一步的说明。
+
+# 安全性分析
+## 3.1. 基本困难问题
+&emsp;&emsp;这里选择默认安全参数设置 **_（m=2，n=2）_** 下的密文，作为安全性分析的主要研究对象，其密文表达式为： <img src="https://latex.codecogs.com/gif.latex?P=a_{1}\cdot&space;f(x_{1})\cdot&space;y_{1}&plus;a_{2}\cdot&space;f(x_{2})\cdot&space;y_{2}" title="P=a_{1}\cdot f(x_{1})\cdot y_{1}+a_{2}\cdot f(x_{2})\cdot y_{2}" /> 。
+
+&emsp;&emsp;由于函数密钥 **_f_** 的函数解析式模式和参数均未知，直接通过大量明文和密文的对应关系尝试求解密钥 <img src="https://latex.codecogs.com/gif.latex?K=\left&space;\{&space;f,y_{1},y_{2}&space;\right&space;\}" title="K=\left \{ f,y_{1},y_{2} \right \}" /> ，相当于求解一般类型的函数方程组。而一般类型的函数方程组在数学上至今尚无有效的求解方法。因此无法直接反推函数密钥的解析式。
+
+&emsp;&emsp;试图通过数值方法拟合 **_f_** 时，一方面由于多项式密钥Y的存在，很难准确分离出 **_f_** 的取值，同时会因为 **_f_** 具有混沌特性，让逐步逼近的数值分析策略遇到严重干扰。所以很难有效的利用数值方法反推出密钥。
+
+&emsp;&emsp;如果放宽限制，假设 **_f_** 的解析式模式已知，仅参数未知。可以通过大量已知的明文和密文对应关系列出一系列方程组进行求解，则理论上存在破解可能。但是实际上，由于密文生成机制的随机性，加上密文运算字典的自变量映射函数 **_h_** 具有定义域遍历性，只要 **_f_** 的定义域或者周期足够大，能够反推求解出密钥的方程组数量是巨大的。多项式时间的攻击者无法在可接受的运算时间内完成破解工作。
+
+&emsp;&emsp;为了简化论述，假设 **_f_** 的定义域可以离散化为 **_N_** 个取值点，采用换元法引入 **_N_** 个变量替换 **_f(x)_** ，则密文表达式退化为 <img src="https://latex.codecogs.com/gif.latex?P=a_{1}\cdot&space;z_{i_{1}}\cdot&space;y_{1}&plus;a_{2}\cdot&space;z_{i_{2}}\cdot&space;y_{2}|i_{1},i_{2}\in&space;[1,N]" title="P=a_{1}\cdot z_{i_{1}}\cdot y_{1}+a_{2}\cdot z_{i_{2}}\cdot y_{2}|i_{1},i_{2}\in [1,N]" /> ，这时的密钥为 <img src="https://latex.codecogs.com/gif.latex?K=\left&space;\{&space;Z,Y&space;\right&space;\},Z=\left&space;\{&space;z_{x_{i}}|x_{i}\in&space;C&space;\right&space;\}" title="K=\left \{ Z,Y \right \},Z=\left \{ z_{x_{i}}|x_{i}\in C \right \}" /> 。
+
+&emsp;&emsp;这是典型的二元二次方程组（MQ）求解问题，被证明为NP-Complete问题。通过控制函数密钥定义域的大小可以保证MQ问题具有足够安全的规模。降低函数密钥的复杂度，可以在维持运算字典规模基本不变的前提下，有效增加定义域的大小。在函数密钥定义域足够大时，由于新引入的未知变量 **_Z_** 针对每一个不同的密文 **_C_** 均不同，相当于实现了“一次一密”的加密效果，理论上很难破解。
+
+&emsp;&emsp;综上所述，ShaftStop密码体制的基本困难问题在最差情况下可以归结为二元二次方程组的求解问题，其不但是多项式时间安全的，同时也是公认的能够抵御量子计算的困难问题。
+
+## 3.2. 语义安全性分析
+&emsp;&emsp;针对ShaftStop的语义安全性分析可以在最差情况下进行，这里讨论最常见的两种攻击模式下的安全性。
+
+&emsp;&emsp;1）选择明文攻击
+
+&emsp;&emsp;在选择明文攻击情况下，假设敌手可以掌握加密操作，从而可以加密任意指定的明文，获得其对应的密文。
+
+&emsp;&emsp;此时，敌手输出两个明文 <img src="https://latex.codecogs.com/gif.latex?\left&space;\{&space;p_{0},p_{1}&space;\right&space;\}" title="\left \{ p_{0},p_{1} \right \}" /> ，挑战者随机选择其中任意一个进行加密，并将目标密文 <img src="https://latex.codecogs.com/gif.latex?C_{1}" title="C_{1}" /> 给敌手。如果敌手可以正确指出挑战者输出的密文是对应哪一个明文，则敌手获胜。由于ShaftStop的加密操作具有高度随机特性，因此敌手很难通过对比密文的方式来识别挑战者选择的是哪一个明文。同时，依靠列举大量明文-密文对来破解密钥也不可行。因此，敌手除了猜测，没有多项式时间算法可以有效提升给出答案的正确率。
+
+&emsp;&emsp;反复进行上述实验，如果经过足够多次后，敌手获胜的概率不能显著地大于50%，则认为加密算法在选择明文攻击下具有不可区分性，或者称为IND-CPA安全。由于针对ShaftStop的密文区分只有随机猜测的方法，因此ShaftStop加密体制是IND-CPA安全的。
+
+&emsp;&emsp;2）选择密文攻击
+
+&emsp;&emsp;在选择密文攻击情况下，假设敌手可以在挑战开始前访问解密操作，从而对任意构造的密文进行解密，获得其对应的明文。
+
+&emsp;&emsp;如果不进行密文有效性检验，则敌手可以构造一些特殊的密文，从而快速破解密钥。例如，敌手可以构造密文 <img src="https://latex.codecogs.com/gif.latex?C_{1}=\left&space;\{&space;a_{11},x_{11},a_{21},x_{21}&space;\right&space;\}" title="C_{1}=\left \{ a_{11},x_{11},a_{21},x_{21} \right \}" /> ，其中 <img src="https://latex.codecogs.com/gif.latex?a_{21}=0" title="a_{21}=0" /> ，则密文表达式的第二项就失效了，简化为 <img src="https://latex.codecogs.com/gif.latex?P_{1}=a_{11}\cdot&space;f(x_{11})\cdot&space;y_{1}" title="P_{1}=a_{11}\cdot f(x_{11})\cdot y_{1}" /> 。由于可以调用解密操作得到 <img src="https://latex.codecogs.com/gif.latex?P_{1}" title="P_{1}" /> 的值，因此敌手可以构造函数 <img src="https://latex.codecogs.com/gif.latex?\varphi&space;_{1}(x_{11})=f(x_{11})\cdot&space;y_{1}=\frac{P_{1}}{a_{11}}" title="\varphi _{1}(x_{11})=f(x_{11})\cdot y_{1}=\frac{P_{1}}{a_{11}}" /> 。虽然 **_f_** 和 **_y_** 尚未被破解，但是敌手可以遍历定义域获得 <img src="https://latex.codecogs.com/gif.latex?\varphi&space;_{1}(x)" title="\varphi _{1}(x)" /> 的所有取值。使用同样的方法，敌手可以构造  <img src="https://latex.codecogs.com/gif.latex?a_{11}=0" title="a_{11}=0" />  的密文，并遍历 <img src="https://latex.codecogs.com/gif.latex?x_{2}" title="x_{2}" /> 获得 <img src="https://latex.codecogs.com/gif.latex?\varphi&space;_{2}(x)" title="\varphi _{2}(x)" /> 的所有取值。这时，敌手可以使用新的密文表达式 <img src="https://latex.codecogs.com/gif.latex?P=a_{1}\cdot&space;\varphi&space;_{1}(x_{1})&plus;a_{2}\cdot&space;\varphi&space;_{2}(x_{2})" title="P=a_{1}\cdot \varphi _{1}(x_{1})+a_{2}\cdot \varphi _{2}(x_{2})" /> 来破解密文。
+
+&emsp;&emsp;挑战开始后，敌手输出两个明文 <img src="https://latex.codecogs.com/gif.latex?\left&space;\{&space;p_{0},p_{1}&space;\right&space;\}" title="\left \{ p_{0},p_{1} \right \}" /> ，挑战者随机选择其中任意一个进行加密，并将目标密文 <img src="https://latex.codecogs.com/gif.latex?C_{1}=\left&space;\{&space;a_{11},x_{11},a_{21},x_{21}&space;\right&space;\}" title="C_{1}=\left \{ a_{11},x_{11},a_{21},x_{21} \right \}" /> 给敌手。敌手将密文直接代入新的密文表达式，即可得到明文 <img src="https://latex.codecogs.com/gif.latex?P_{1}'" title="P_{1}'" /> 。即使存在误差，敌手仍可选择两个明文 <img src="https://latex.codecogs.com/gif.latex?\left&space;\{&space;p_{0},p_{1}&space;\right&space;\}" title="\left \{ p_{0},p_{1} \right \}" /> 中更加接近 <img src="https://latex.codecogs.com/gif.latex?P_{1}'" title="P_{1}'" /> 的一个作为结果返回给挑战者。显然，敌手获胜的概率是非常高的。这种情况下，ShaftStop不是IND-CCA1安全的。
+
+&emsp;&emsp;解决的办法是解密操作执行前必需对密文进行有效性校验，要求密文的每个组分均不能为0。同时可以借鉴其他加密体制的做法，在密文最后附加校验码，来阻止敌手随意构造特殊密文。经过这些强化后，由于无法任意构造密文，敌手掌握解密操作的优势就被削弱了。这时ShaftStop体制可以做到非适应性选择密文攻击下的不可区分性，即IND-CCA1安全。
+
+&emsp;&emsp;更进一步，如果敌手在挑战者给出目标密文后，还有机会再次访问解密操作，并且允许提交除目标密文以外的其他密文进行解密，然后再给出最终结果，这就是适应性选择密文攻击。满足适应性选择密文攻击下的不可区分性条件的加密体制称为IND-CCA2安全。
+
+&emsp;&emsp;对于任何允许公开操作密文的完全同态加密体制，敌手都可以在接收到挑战者给出的目标密文后，进行一次密文运算，例如将目标密文加上0，获得新的密文，再调用解密操作，即可准确指出目标密文所对应的明文，赢得挑战。所以，允许公开操作密文的完全同态加密体制一定不是IND-CCA2安全的。
+
+&emsp;&emsp;但是，假设敌手无法掌握运算操作密钥，在ShaftStop加密体制中就是运算字典，则敌手就无法对密文进行运算。加上敌手无法任意构造合法的密文，所以很难找到有效的方法来识别目标密文。因此，在敌手无法掌握运算字典的前提下，ShaftStop体制是IND-CCA2安全的。
+
+# 四、典型应用场景
+## 4.1. 区块链数据保护
+&emsp;&emsp;区块链技术是一种分布式账本技术，是由密码学数字货币技术发展而来的一项通用技术。由于其具有去中心化、高可用、强共识和点对点可信交易等特点，区块链技术可以使用在数字经济，数字金融，数字供应链等领域的各类场景中，应用前景广泛。但是区块链技术本身不具备数据保护能力，全网同步共识和透明可追溯的特点对运行于其上的各种应用带来了数据隐私的担忧。
+
+&emsp;&emsp;完全同态加密技术可以很好地与区块链技术相结合，保护应用数据。在数字货币交易数据保护方面，应用完全同态加密技术可以做到保留交易账户信息可追溯的同时实现交易金额的加密，这种保护模式更加接近真实金融系统的隐私模型。在智能合约及链上应用层面，完全同态加密为DApp提供了隐私数据处理能力，可以实现更加强大灵活的业务逻辑。
+
+## 4.2. 加密数据集上的AI
+&emsp;&emsp;人工智能的蓬勃发展带来了巨大的数据需求，更多维度高质量的训练数据可以得到更加有效的AI模型。如何在保护数据隐私的前提下应用AI技术，已经是业界普遍关注的问题。差分隐私技术可以部分解决这个问题，完全同态加密则提供了更加完整的解决方案。不但在模型训练时可以在密文数据集上进行，在模型应用时也可以基于密文数据得到运行结果，从而保护数据隐私。例如，在生物识别领域，如果在线模型可以处理使用完全同态加密技术保护的图像，进而完成识别工作，就可以最大程度的保护被识别人的隐私，同时避免被黑客截获图像信息用于伪造身份。
+
+## 4.3. 保密数据银行
+&emsp;&emsp;保密数据银行（或称隐私数据银行Private Data Bank）的概念在同态加密被提出时就由Rivest等人做了描述。个人或企业通过同态加密算法将其数据资产加密成密文后，可以托管在保密数据银行的云端安全存储空间中。保密数据银行负责存储及保管数据资产，并且基于完全同态加密的密文操作特点，为客户提供数据资产的运算服务，交易服务，以及租赁服务。数据资产所有方自己保管密钥，保密数据银行也可以提供额外的密钥保护方案，及密钥恢复能力。结合区块链技术和加密数据集上的人工智能应用，相信保密数据银行会是一项非常有趣的全新服务。
+
+# 五、总结展望
+&emsp;&emsp;完全同态加密是数据隐私保护方面的强大工具，应用前景十分广阔。ShaftStop提出了一种全新的构造完全同态加密体制的思路和方法。通过初步分析和原型实验，其安全性和运算性能均能满足商业化的基本需求，潜力巨大。作为一项以商用为目标的新技术，ShaftStop已经发展出十余项配套技术，构成了一整套技术体系，其中一些技术已经实现了原型，并且通过实验进行了验证，大部分技术申请了专利保护。但是，整个体系尚有很多问题需要解决和改进，诸如二进制对象的加密和处理，密文合法性校验，同态Hash技术，同态签名技术等等。这些方向都是未来工作的重要内容。
+
+# 参考文献
+[Rivest78] Rivest, R., Adleman, L., & Dertouzos, M. (1978a). On Data Banks and Privacy Homomorphisms. Foundations of Secure Communication, pp. 169-177, Academic Press.
+
+[STOC2009] Craig Gentry. Fully homomorphic encryption using ideal lattices. STOC 2009.
+
+[Gentry2009] Craig Gentry. A Fully Homomorphic Encryption Scheme, Ph.D. thesis. 2009.
+
+[BV2011] Brakerski and V. Vaikuntanathan. Efficient Fully Homomorphic Encryption from (Standard) LWE. In: FOCS, pp.97-106 2011.
+
+[Crypto2013] Craig Gentry, Amit Sahai, and Brent Waters. Homomorphic encryption from learning with errors: Conceptually-simpler, asymptotically-faster, attribute-based. In Advances in Cryptology–CRYPTO，2013, pp. 75–92. Springer, 2013.
+
+[Lai2016] Lai J., Deng R.H., Ma C., Sakurai K., Weng J. (2016) CCA-Secure Keyed-Fully Homomorphic Encryption. In: Cheng CM., Chung KM., Persiano G., Yang BY. (eds) Public-Key Cryptography – PKC 2016.
 
