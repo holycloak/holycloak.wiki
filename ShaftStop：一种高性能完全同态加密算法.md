@@ -44,8 +44,28 @@
 &emsp;&emsp;其中，运算字典生成操作 **_Dict(K)=G_** 由密钥作为输入，输出为运算字典 **_G_** 。针对密文的任意运算需要在运算字典 **_G_** 的参与下进行，即 <img src="https://latex.codecogs.com/gif.latex?C_{res}=Eval(F,{C_{1},C_{2},...,C_{n}},G)" title="C_{res}=Eval(F,{C_{1},C_{2},...,C_{n}},G)" /> 。
 
 ## 2.2. ShaftStop密文构造
-&emsp;&emsp;ShaftStop体制的密文基于带有未知函数的多元高次多项式来进行构造，在最差情况下基本困难问题为二次多元方程组的求解难题（MQ问题），此时密文表达式的最高次为2，表达式为 <img src="https://latex.codecogs.com/gif.latex?P=\sum_{i=1}^{n}a_{i}\cdot&space;f(x_{i})\cdot&space;y_{i}" title="P=\sum_{i=1}^{n}a_{i}\cdot f(x_{i})\cdot y_{i}" /> 。
+&emsp;&emsp;ShaftStop体制的密文基于带有未知函数的多元高次多项式来进行构造，在最差情况下基本困难问题为二次多元方程组的求解难题（MQ问题），此时密文表达式的最高次为2，表达式为:
+
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?P=\sum_{i=1}^{n}a_{i}\cdot&space;f(x_{i})\cdot&space;y_{i}" title="P=\sum_{i=1}^{n}a_{i}\cdot f(x_{i})\cdot y_{i}" />
 
 &emsp;&emsp;其中，密文为 <img src="https://latex.codecogs.com/gif.latex?C=\left&space;\{&space;A,X&space;\right&space;\},&space;A=\left&space;\{&space;a_{i}|i\in&space;I&space;\right&space;\},&space;X=\left&space;\{&space;x_{i}|i\in&space;I&space;\right&space;\},&space;I=\left&space;[&space;1,n&space;\right&space;]" title="C=\left \{ A,X \right \}, A=\left \{ a_{i}|i\in I \right \}, X=\left \{ x_{i}|i\in I \right \}, I=\left [ 1,n \right ]" /> 。
 
-&emsp;&emsp;自变量 <img src="https://latex.codecogs.com/gif.latex?y_{i}" title="y_{i}" /> 保密，
+&emsp;&emsp;自变量 <img src="https://latex.codecogs.com/gif.latex?y_{i}" title="y_{i}" /> 保密，作为密钥一部分。解析函数 **_f_** 的表达式同样保密，与 <img src="https://latex.codecogs.com/gif.latex?y_{i}" title="y_{i}" /> 一起构成密钥，即 <img src="https://latex.codecogs.com/gif.latex?K=\left&space;\{&space;f,Y&space;\right&space;\},&space;Y=\left&space;\{&space;y_{i}|i\in&space;I&space;\right&space;\}" title="K=\left \{ f,Y \right \}, Y=\left \{ y_{i}|i\in I \right \}" /> 。
+
+&emsp;&emsp;使用函数 **_f_** 的表达式作为密钥的一部分，是ShaftStop最大的创新点之一。在具体实现时，可以列举若干种函数的模式，并将模式代码和函数解析表达式的参数作为密钥。
+
+&emsp;&emsp;由于ShaftStop体制的密文表达式是一种多项式，而密文为两个向量的组合，因此在两个密文相乘之后，结果密文的最高次会上升，所以需要对密文的表达式进行扩展。
+
+&emsp;&emsp;最高次为3的情况下，密文表达式为：
+
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?P=\sum_{i=1}^{n}\sum_{j=i&plus;1}^{n}\sum_{k=0}^{2}a_{ij}\cdot&space;f(x_{ij})\cdot&space;{y_{i}}^{2-k}\cdot&space;{y_{j}}^{k}" title="P=\sum_{i=1}^{n}\sum_{j=i+1}^{n}\sum_{k=0}^{2}a_{ij}\cdot f(x_{ij})\cdot {y_{i}}^{2-k}\cdot {y_{j}}^{k}" />
+
+&emsp;&emsp;最高次为4的情况下，密文表达式为：
+
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?P=\sum_{i_{1}=1}^{n}\sum_{i_{2}=i_{1}+1}^{n}\sum_{i_{3}=i_{2}+1}^{n}\sum_{k_{1}=0}^{3}\sum_{k_{2}=0}^{3-k_{1}}a_{i_{1}i_{2}i_{3}}\cdot f(x_{i_{1}i_{2}i_{3}})\cdot {y_{i_{1}}}^{3-k_{1}-k_{2}}\cdot {y_{i_{2}}}^{k_{1}}\cdot {y_{i_{1}}}^{k_{2}}" title="P=\sum_{i_{1}=1}^{n}\sum_{i_{2}=i_{1}+1}^{n}\sum_{i_{3}=i_{2}+1}^{n}\sum_{k_{1}=0}^{3}\sum_{k_{2}=0}^{3-k_{1}}a_{i_{1}i_{2}i_{3}}\cdot f(x_{i_{1}i_{2}i_{3}})\cdot {y_{i_{1}}}^{3-k_{1}-k_{2}}\cdot {y_{i_{2}}}^{k_{1}}\cdot {y_{i_{1}}}^{k_{2}}" />
+
+&emsp;&emsp;综上，最高次为m时的密文表达式为：
+
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?P=\sum_{i_{1}}^{n}\sum_{i_{2}}^{n}...\sum_{i_{j}}^{n}(\sum_{k_{1}=0}^{m-1}\sum_{k_{2}=0}^{m-1-k_{1}}...\sum_{k_{j-1}=0}^{m-1-\sum_{p=1}^{j-2}k_{p}}a_{i_{1}i_{2}...i_{j}}\cdot&space;f(x_{i_{1}i{2}...i_{j}})\cdot&space;{y_{i_{1}}}^{m-1-\sum_{p=1}^{j-1}k_{p}}\cdot&space;\prod_{q=2}^{n}{y_{i_{q}}}^{k_{q-1}}),j\in&space;\left&space;[&space;1,n&space;\right&space;]" title="P=\sum_{i_{1}}^{n}\sum_{i_{2}}^{n}...\sum_{i_{j}}^{n}(\sum_{k_{1}=0}^{m-1}\sum_{k_{2}=0}^{m-1-k_{1}}...\sum_{k_{j-1}=0}^{m-1-\sum_{p=1}^{j-2}k_{p}}a_{i_{1}i_{2}...i_{j}}\cdot f(x_{i_{1}i{2}...i_{j}})\cdot {y_{i_{1}}}^{m-1-\sum_{p=1}^{j-1}k_{p}}\cdot \prod_{q=2}^{n}{y_{i_{q}}}^{k_{q-1}}),j\in \left [ 1,n \right ]" />
+
+&emsp;&emsp;ShaftStop体制通过引入未知表达式的函数密钥 **_f_** ，实现了较强安全性，因此为了尽量提高密文运算性能，在实际使用时可以采用较低的参数配置，即最高次 **_m=2_** ，多项式自变量 **_y_** 的数量 **_n=2_**，此时整体难度相当于拥有较大规模自变量数的MQ问题。
