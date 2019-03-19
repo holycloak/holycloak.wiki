@@ -169,7 +169,7 @@
 
 &emsp;&emsp;针对上述问题，我们基本都已经有了很好的解决方案。这里暂时不做展开，之后我们会陆续通过论文或其他形式给出进一步的说明。
 
-# 安全性分析
+# 三、安全性分析
 ## 3.1. 基本困难问题
 &emsp;&emsp;这里选择默认安全参数设置 **_（m=2，n=2）_** 下的密文，作为安全性分析的主要研究对象，其密文表达式为： <img src="https://latex.codecogs.com/gif.latex?P=a_{1}\cdot&space;f(x_{1})\cdot&space;y_{1}&plus;a_{2}\cdot&space;f(x_{2})\cdot&space;y_{2}" title="P=a_{1}\cdot f(x_{1})\cdot y_{1}+a_{2}\cdot f(x_{2})\cdot y_{2}" /> 。
 
