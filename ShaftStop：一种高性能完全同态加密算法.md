@@ -73,7 +73,7 @@
 ## 2.3. 运算字典
 &emsp;&emsp;ShaftStop的运算字典定义如下：
 
-&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?G={g_{1},g_{2},h_{1},h_{2}}" title="G={g_{1},g_{2},h_{1},h_{2}}" />
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?G=\left&space;\{&space;g_{1},g_{2},h_{1},h_{2}&space;\right&space;\}" title="G=\left \{ g_{1},g_{2},h_{1},h_{2} \right \}" />
 
 &emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?\left\{\begin{matrix}&space;g_{1}(x_{1},x_{2},c)=\frac{f(x_{1})&plus;c\cdot&space;f(x_{2})}{f[h_{1}(x_{1},x_{2})]}\\&space;g_{2}(x_{1},x_{2})=\frac{f(x_{1})\cdot&space;f(x_{2})}{f[h_{2}(x_{1},x_{2})]}\\&space;h_{1}(x_{1},x_{2}),h_{2}(x_{1},x_{2}):R^{2}\rightarrow&space;R\\&space;h_{1}(x_{1},x_{2})\neq&space;h_{2}(x_{1},x_{2})\neq&space;x_{1}\neq&space;x_{2}&space;\end{matrix}\right." />
 
