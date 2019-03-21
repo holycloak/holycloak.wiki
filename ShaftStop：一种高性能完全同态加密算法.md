@@ -159,7 +159,10 @@
 <img src="https://latex.codecogs.com/gif.latex?&plus;\left&space;[&space;a_{11}\cdot&space;a_{22}\cdot&space;f(x_{11})\cdot&space;f(x_22)&plus;a_{12}\cdot&space;a_{21}\cdot&space;f(x_{12})\cdot&space;f(x_21)&space;\right&space;]\cdot&space;y_{1}\cdot&space;y_{2}" /><br>
 <img src="https://latex.codecogs.com/gif.latex?=a_{11}a_{21}g_{2}(x_{11},x_{21})f\left&space;[&space;h_{2}(x_{11},x_{21})&space;\right&space;]{y_{1}}^{2}&plus;a_{12}a_{22}g_{2}(x_{12},x_{22})f\left&space;[&space;h_{2}(x_{12},x_{22})&space;\right&space;]{y_{2}}^{2}" /><br>
 <img src="https://latex.codecogs.com/gif.latex?&plus;\left&space;[&space;a_{11}a_{22}g_{2}(x_{11},x_{22})\cdot&space;f[h_{2}(x_{11},x_{22})]&plus;a_{12}a_{21}g_{2}(x_{12},x_{21})\cdot&space;f[h_{2}(x_{12},x_{21})]&space;\right&space;]y_{1}y_{2}" /><br>
+<img src="https://latex.codecogs.com/gif.latex?=a_{31}f(x_{31}){y_{1}}^{2}&plus;\left&space;[&space;a_{32}'f(x_{32}')&plus;a_{32}''f(x_{32}'')&space;\right&space;]y_{1}y_{2}&plus;a_{33}f(x_{33}){y_{2}}^{2}" /><br>
+<img src="https://latex.codecogs.com/gif.latex?=a_{31}f(x_{31}){y_{1}}^{2}&plus;a_{32}'g_{1}(x_{32}',x_{32}'',\frac{a_{32}'}{a_{32}''})f[h_{1}(x_{32}',x_{32}'')]y_{1}y_{2}&plus;a_{33}f(x_{33}){y_{2}}^{2}" /><br>
 <img src="https://latex.codecogs.com/gif.latex?=a_{31}\cdot&space;f(x_{31})\cdot&space;{y_{1}}^{2}&plus;a_{32}\cdot&space;f(x_{32})\cdot&space;y_{1}\cdot&space;y_{2}&plus;a_{33}\cdot&space;f(x_{33})\cdot&space;{y_{2}}^{2}" /><br>
+<img src="https://latex.codecogs.com/gif.latex?=C_{4}" title="=C_{4}" />
 
 &emsp;&emsp;其中：
 
