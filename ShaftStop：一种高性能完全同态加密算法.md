@@ -166,7 +166,7 @@
 
 &emsp;&emsp;其中：
 
-&emsp;&emsp;![](https://github.com/holycloak/whitepaper/blob/master/images/formula003.png)
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?\left\{\begin{matrix}&space;a_{31}=a_{11}\cdot&space;a_{21}\cdot&space;g_{2}(x_{11},x_{21})\\&space;a_{32}'=a_{11}\cdot&space;a_{22}\cdot&space;g_{2}(x_{11},x_{22})\\&space;a_{32}''=a_{12}\cdot&space;a_{21}\cdot&space;g_{2}(x_{12},x_{21})\\&space;a_{33}=a_{12}\cdot&space;a_{22}\cdot&space;g_{2}(x_{12},x_{22})\\&space;a_{32}=a_{32}'\cdot&space;g_{1}(x_{32}',x_{32}'',\frac{a_{32}'}{a_{32}''})\\&space;x_{31}=h_{2}(x_{11},x_{21})\\&space;x_{32}'=h_{2}(x_{11},x_{22})\\&space;x_{32}''=h_{2}(x_{12},x_{21})\\&space;x_{33}=h_{2}(x_{12},x_{22})\\&space;x_{32}=h_{1}(x_{32}',x_{32}'')&space;\end{matrix}\right." />
 
 &emsp;&emsp;乘法同态的运算过程相对复杂，两个二次密文的乘法运算，其结果是一个三次密文。同时，乘法运算中包含加法运算，其运算字典查询次数多于加法运算。
 
