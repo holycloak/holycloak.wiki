@@ -147,7 +147,7 @@
 
 &emsp;&emsp;其中：
 
-&emsp;&emsp;![](https://github.com/holycloak/whitepaper/blob/master/images/formula001.png)
+&emsp;&emsp;<img src="https://latex.codecogs.com/gif.latex?\left\{\begin{matrix}&space;a_{31}=g_{11}\cdot&space;g_{1}(x_{11},x_{21},\frac{a_{21}}{a_{11}})\\&space;a_{32}=a_{12}\cdot&space;g_{1}(x_{12},x_{22},\frac{a_{22}}{a_{12}})\\&space;x_{31}=h_{1}(x_{11},x_{21})\\&space;x_{32}=h_{1}(x_{12},x_{22})&space;\end{matrix}\right." />
 
 &emsp;&emsp;通过上述推导可以清楚的看到，针对两个二次密文的加法运算，其结果也是一个二次密文。依托运算字典可以非常快速的直接得到加法运算的结果。
 
