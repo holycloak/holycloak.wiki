@@ -1,1 +1,1 @@
-[ShaftStop website](http://www.shaftstop.com/index.php)
+[ShaftStop website](http://www.shaftstop.com)
