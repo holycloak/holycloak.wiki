@@ -246,4 +246,4 @@
 
 [Lai2016] Lai J., Deng R.H., Ma C., Sakurai K., Weng J. (2016) CCA-Secure Keyed-Fully Homomorphic Encryption. In: Cheng CM., Chung KM., Persiano G., Yang BY. (eds) Public-Key Cryptography – PKC 2016.
 
-[白皮书PDF版本](https://github.com/holycloak/whitepaper/blob/master/Pub_WhitePaper20181223.pdf)
+[白皮书PDF版本](http://keyxx.b0.upaiyun.com/Pub_WhitePaper20181223.pdf)
