@@ -14,7 +14,7 @@
 
 ![](https://github.com/holycloak/whitepaper/blob/master/shaftstop%20principle%20v3/幻灯片8.jpg)
 
-![](https://github.com/holycloak/whitepaper/blob/master/shaftstop%20principle%20 v3/幻灯片9.jpg)
+![](https://github.com/holycloak/whitepaper/blob/master/shaftstop%20principle%20v3/幻灯片9.jpg)
 
 ![](https://github.com/holycloak/whitepaper/blob/master/shaftstop%20principle%20v3/幻灯片10.jpg)
 
